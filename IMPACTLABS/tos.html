@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service | Seeds Of Revival</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --dark: #1b2a22;
+      --mid: #2f4336;
+      --light: #e8e8e8;
+      --accent: #4e7a5d;
+      --pixel-border: #0d1511;
+      --glow: #96ff7d;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body { 
+      font-family: 'Montserrat', sans-serif; 
+      background: #0f1a14; 
+      color: var(--light); 
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* BACKGROUND PARTICLES */
+    #particle-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .seed { position: absolute; background: var(--glow); width: 4px; height: 4px; opacity: 0.4; box-shadow: 0 0 5px var(--glow); }
+
+    .tos-container { 
+      width: 90%; 
+      max-width: 900px; 
+      margin: 60px auto; 
+      position: relative; 
+      z-index: 1; 
+    }
+
+    /* HEADER STYLE */
+    .tos-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .tos-header h1 {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 22px;
+      color: var(--glow);
+      text-shadow: 4px 4px 0px var(--pixel-border);
+      margin-bottom: 20px;
+    }
+
+    .back-link {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 10px;
+      color: var(--accent);
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .back-link:hover { color: var(--glow); }
+
+    /* CONTENT BOXES */
+    .tos-box {
+      background: var(--dark);
+      border: 4px solid var(--pixel-border);
+      padding: 40px;
+      margin-bottom: 30px;
+      box-shadow: 10px 10px 0px rgba(0,0,0,0.3);
+    }
+
+    .tos-section-title {
+      font-family: 'Press Start 2P', cursive;
+      font-size: 14px;
+      color: var(--glow);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .tos-section-title::before {
+      content: '>';
+      color: var(--accent);
+    }
+
+    p { margin-bottom: 20px; font-size: 15px; color: #cbd5ce; }
+
+    ul { list-style: none; margin-bottom: 25px; }
+    li { 
+      position: relative; 
+      padding-left: 30px; 
+      margin-bottom: 12px; 
+      font-size: 14px;
+    }
+    li::before {
+      content: '■';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 10px;
+      top: 2px;
+    }
+
+    .prohibited li::before { color: #ff5f5f; }
+
+    .highlight-box {
+      background: var(--mid);
+      padding: 20px;
+      border-left: 4px solid var(--glow);
+      font-style: italic;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      font-family: 'Press Start 2P', cursive;
+      font-size: 9px;
+      color: var(--accent);
+    }
+
+    @media (max-width: 600px) {
+      .tos-box { padding: 25px; }
+      .tos-header h1 { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="particle-container"></div>
+
+  <div class="tos-container">
+    <div class="tos-header">
+      <a href="index.html" class="back-link">< RETURN TO TRANSMISSION</a>
+      <h1>TERMS OF SERVICE</h1>
+    </div>
+
+    <div class="tos-box">
+      <p><strong>Greetings players,</strong></p>
+      <p>The <strong>seedsofrevival.netlify.app</strong> provides users additional information and game related contents regarding the game called <strong>Seeds of Revival</strong>. These terms set out the rules and conditions for using this game website. By accessing our website, you are bound to accept our terms of services.</p>
+      <div class="highlight-box">
+        If you wish to decline our terms of services, you may not be able to use or access any of our services.
+      </div>
+    </div>
+
+    <div class="tos-box">
+      <h2 class="tos-section-title">1. USER RULES</h2>
+      <p>An account is required to fully utilize this website. Failing to comply with these rules may result in account deactivation.</p>
+      
+      <h3>1.1 USERS ARE ALLOWED TO:</h3>
+      <ul>
+        <li>Access the game Seed of Revival using our services.</li>
+        <li>Browse updates, patch notes, guides, and community creations.</li>
+        <li>Contact the support desk for technical or account inquiries.</li>
+      </ul>
+
+      <h3>1.2 USERS ARE PROHIBITED FROM:</h3>
+      <ul class="prohibited">
+        <li>Engaging in offensive behavior, harassment, racism, or trashtalking.</li>
+        <li>Utilizing bots or unauthorized software.</li>
+        <li>Transmitting malware, viruses, or harmful software.</li>
+        <li>Attempting to hack the game website in any way.</li>
+      </ul>
+    </div>
+
+    <div class="tos-box">
+      <h2 class="tos-section-title">2. OWNERSHIP</h2>
+      <p>2.1 Under the <strong>Republic Act 8293 (Intellectual Property Code of the Philippines)</strong>, all contents, logos, and designs belong only to the game and its developers.</p>
+      <p>2.2 Unauthorized use of this website contents would result in copyright infringement.</p>
+    </div>
+
+    <div class="tos-box">
+      <h2 class="tos-section-title">3. PRIVACY</h2>
+      <p>We value your information. Data collected (identifiers, activity records, analytics) enables developers to manage accounts, provide recommendations, and protect against fraud. We do not share or sell user information without consent, except as required by law.</p>
+    </div>
+
+    <div class="tos-box">
+      <h2 class="tos-section-title">4. LIABILITY</h2>
+      <p>The website is not responsible for:</p>
+      <ul>
+        <li>Technical difficulties or website misuse.</li>
+        <li>Loss of in-game items or accounts.</li>
+        <li>User-generated content violations.</li>
+      </ul>
+    </div>
+
+    <div class="tos-box">
+      <h2 class="tos-section-title">5. TERMINATION</h2>
+      <p>Terms may be updated over time. You may terminate this contract by deleting your account. Violations of these terms may result in revoked access with or without prior notice.</p>
+    </div>
+
+    <div class="tos-box" style="text-align: center;">
+      <h2 class="tos-section-title" style="justify-content: center;">CONTACT</h2>
+      <p>Questions regarding the TOS?</p>
+      <p style="font-family: 'Press Start 2P'; font-size: 11px; color: var(--glow);">seedsofrevival@gmail.com</p>
+    </div>
+
+    <footer>
+      SEEDS OF REVIVAL © 2026 | ALL RIGHTS RESERVED
+    </footer>
+  </div>
+
+  <script>
+    const container = document.getElementById('particle-container');
+    function createSeed() {
+      const seed = document.createElement('div');
+      seed.className = 'seed';
+      seed.style.left = Math.random() * 100 + 'vw';
+      seed.style.top = '100vh';
+      container.appendChild(seed);
+      const duration = 6000 + Math.random() * 4000;
+      seed.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-110vh)' }], { duration: duration });
+      setTimeout(() => seed.remove(), duration);
+    }
+    setInterval(createSeed, 500);
+  </script>
+
+</body>
+</html>

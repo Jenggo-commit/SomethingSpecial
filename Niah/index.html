@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comfy Birthday</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:'Arial',sans-serif;
+    background:linear-gradient(135deg,#FFE5B4,#FFF8E7);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    flex-direction:column;
+}
+.outerContainer{
+    text-align:center;
+    background:#FFDDA0;
+    padding:50px 40px;
+    border-radius:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    position:relative;
+    z-index:1;
+}
+.container{
+    text-align:center;
+    background:linear-gradient(135deg,#FFFACD,#FFF8E7);
+    padding:50px 30px;
+    border-radius:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    animation:float 2s infinite alternate;
+    transition:0.5s;
+    display:none;
+    flex-direction:column;
+    align-items:center;
+}
+@keyframes float{0%{transform:translateY(0)}100%{transform:translateY(-10px)}}
+h1{font-size:3rem;color:#A0522D;margin-bottom:20px}
+p{font-size:1.2rem;margin-bottom:30px;color:#8B4513}
+button{
+    padding:12px 25px;
+    font-size:1rem;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    background-color:#F4A460;
+    color:#FFF8E7;
+    font-weight:bold;
+    transition:0.3s;
+}
+button:hover{background-color:#E38B4D}
+#surpriseContainer{opacity:0;transform:translateY(15px);transition:opacity 0.6s,transform 0.6s}
+#surpriseContainer.show{opacity:1;transform:translateY(0)}
+#surpriseContainer img{
+    max-width:300px;
+    margin:20px 0;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    opacity:0;
+    transform:translateY(15px);
+    transition:opacity 0.8s ease,transform 0.8s ease;
+}
+#bottomMessage{
+    font-size:1.1rem;
+    color:#A0522D;
+    margin-top:10px;
+    opacity:0;
+    transform:translateY(15px);
+    transition:opacity 0.6s ease,transform 0.6s ease;
+}
+#nextBtn{margin-top:15px;display:none}
+#musicToggle{margin-top:10px;display:none}
+#confettiCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+</style>
+</head>
+<body>
+
+<div class="outerContainer">
+    <h1>🎉 Happy Birthday, Niah! 🎉</h1>
+    <p>Click the button para sa iyong gift</p>
+    <button id="surpriseBtn">Open Gift 🎁</button>
+</div>
+
+<div class="container" id="surpriseContainer">
+    <h2 id="topMessage"></h2>
+    <img id="surpriseImage" src="" alt="Surprise Image">
+    <p id="bottomMessage"></p>
+    <button id="nextBtn">Next</button>
+    <button id="musicToggle">Pause Music ⏸</button>
+</div>
+
+<canvas id="confettiCanvas"></canvas>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="hearts.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const btn=document.getElementById('surpriseBtn');
+const outer=document.querySelector('.outerContainer');
+const surpriseContainer=document.getElementById('surpriseContainer');
+const surpriseImage=document.getElementById('surpriseImage');
+const topMessage=document.getElementById('topMessage');
+const bottomMessage=document.getElementById('bottomMessage');
+const nextBtn=document.getElementById('nextBtn');
+const bgMusic=document.getElementById('bgMusic');
+const musicToggle=document.getElementById('musicToggle');
+
+const yourTopMessage="🎉 WOOHOOOOO 🎉";
+const bottomMessages=[
+"Happiest birthday, Niah! Enjoy your special day to the fullest :3",
+"kain ka ng maraming cake at uhm marami pang pagkain.",
+"live, love, and laugh para sayo ngayon and lagi.",
+"Sending you the coziest birthday vibes, niah!"
+];
+
+const images=["menniah.png","menniah.png"];
+let bottomIndex=0;
+let currentImageIndex=0;
+
+btn.addEventListener('click',()=>{
+    outer.style.display='none';
+    surpriseContainer.style.display='flex';
+    setTimeout(()=>surpriseContainer.classList.add('show'),50);
+
+    topMessage.textContent=yourTopMessage;
+    bottomIndex=0;
+    showBottomMessage(bottomMessages[0]);
+    showImage(images[0]);
+    if(bottomMessages.length>1)nextBtn.style.display='inline-block';
+    musicToggle.style.display='inline-block';
+    startImageRotation();
+
+    bgMusic.volume=0;
+    bgMusic.play();
+    let fade=setInterval(()=>{
+        if(bgMusic.volume<0.5){bgMusic.volume+=0.05;}else{clearInterval(fade);} 
+    },200);
+});
+
+nextBtn.addEventListener('click',()=>{
+    bottomIndex++;
+    if(bottomIndex<bottomMessages.length){
+        showBottomMessage(bottomMessages[bottomIndex]);
+    }else{
+        showBottomMessage("🎉 Wishing you a super the best birthday! 🎉");
+        nextBtn.style.display='none';
+    }
+});
+
+musicToggle.addEventListener('click',()=>{
+    if(bgMusic.paused){
+        bgMusic.play();
+        musicToggle.textContent="Pause Music ⏸";
+    }else{
+        bgMusic.pause();
+        musicToggle.textContent="Play Music ▶";
+    }
+});
+
+function showBottomMessage(text){
+    bottomMessage.style.opacity=0;
+    bottomMessage.style.transform='translateY(15px)';
+    setTimeout(()=>{
+        bottomMessage.textContent=text;
+        bottomMessage.style.opacity=1;
+        bottomMessage.style.transform='translateY(0)';
+    },300);
+}
+
+function showImage(src){
+    surpriseImage.style.opacity=0;
+    surpriseImage.style.transform='translateY(15px)';
+    setTimeout(()=>{
+        surpriseImage.src=src;
+        surpriseImage.style.opacity=1;
+        surpriseImage.style.transform='translateY(0)';
+    },300);
+}
+
+function startImageRotation(){
+    setInterval(()=>{
+        currentImageIndex=(currentImageIndex+1)%images.length;
+        showImage(images[currentImageIndex]);
+    },5000);
+}
+
+// Confetti
+const canvas=document.getElementById('confettiCanvas');
+const ctx=canvas.getContext('2d');
+let W=canvas.width=window.innerWidth;
+let H=canvas.height=window.innerHeight;
+class Confetto{
+    constructor(){this.reset();}
+    reset(){
+        this.x=Math.random()*W;
+        this.y=Math.random()*H-H;
+        this.r=Math.random()*6+4;
+        this.d=Math.random()*10+5;
+        this.color=randomColor();
+        this.tilt=Math.random()*10-10;
+        this.tiltAngleIncremental=Math.random()*0.07+0.05;
+        this.tiltAngle=0;
+    }
+}
+let confetti=[];
+for(let i=0;i<120;i++){confetti.push(new Confetto());}
+function randomColor(){
+    return ['#FFDAB9','#FFE4C4','#FFFACD','#FFEFD5','#FFEBCD','#FFF8DC'][Math.floor(Math.random()*6)];
+}
+function draw(){
+    ctx.clearRect(0,0,W,H);
+    confetti.forEach(c=>{
+        ctx.beginPath();
+        ctx.lineWidth=c.r/2;
+        ctx.strokeStyle=c.color;
+        ctx.moveTo(c.x+c.tilt+c.r/4,c.y);
+        ctx.lineTo(c.x+c.tilt,c.y+c.tilt+c.r/4);
+        ctx.stroke();
+    });
+    update();
+}
+function update(){
+    confetti.forEach(c=>{
+        c.tiltAngle+=c.tiltAngleIncremental;
+        c.y+=(Math.cos(c.d)+3+c.r/2)/2;
+        c.tilt=Math.sin(c.tiltAngle)*15;
+        if(c.y>H){c.reset();c.y=-10;}
+    });
+}
+function run(){draw();requestAnimationFrame(run);} 
+window.addEventListener('resize',()=>{
+    W=canvas.width=window.innerWidth;
+    H=canvas.height=window.innerHeight;
+});
+run();
+</script>
+</body>
+</html>
